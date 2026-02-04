@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Dataset</h2>
+<p>Filter by blood group to view sample fingerprints.</p>
+
+<div class="mb-3">
+  <div class="btn-group" role="group">
+    {% for g in blood_groups %}
+      <button class="btn btn-outline-secondary btn-sm filter-btn" data-group="{{ g }}">{{ g }}</button>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="row" id="dataset-grid">
+  {% if samples %}
+    {% for cls, imgs in samples.items %}
+      {% for img in imgs %}
+        <div class="col-sm-6 col-md-3 mb-3 sample-card" data-group="{{ cls }}">
+          <div class="card h-100">
+            <img src="/{{ img }}" class="card-img-top" alt="{{ cls }}">
+            <div class="card-body">
+              <h6 class="card-title mb-0">{{ cls }}</h6>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% endfor %}
+  {% else %}
+    <p>No dataset found. Place dataset folders under <code>data/</code>.</p>
+  {% endif %}
+</div>
+
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const g = btn.dataset.group;
+    document.querySelectorAll('.sample-card').forEach(card=>{
+      card.style.display = (card.dataset.group === g) ? "block" : "none";
+    });
+  });
+});
+</script>
+
+{% endblock %}

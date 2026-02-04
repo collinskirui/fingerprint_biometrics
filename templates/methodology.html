@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-3">
+    <div class="list-group">
+      <a class="list-group-item list-group-item-action" href="/">Home</a>
+      <a class="list-group-item list-group-item-action active" href="/methodology/">Methodology</a>
+      <a class="list-group-item list-group-item-action" href="/dataset/">Dataset</a>
+    </div>
+  </div>
+  <div class="col-lg-9">
+    <h2>Methodology</h2>
+    <p>This project trains a convolutional neural network (CNN) on fingerprint images to predict blood groups. Below are the main steps.</p>
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <h5>Pipeline</h5>
+        <ol>
+          <li>Collect fingerprint images and label by blood group.</li>
+          <li>Preprocess images (crop, normalize, augment).</li>
+          <li>Train model using transfer learning (MobileNetV2).</li>
+          <li>Deploy model in Django to serve predictions.</li>
+        </ol>
+      </div>
+      <div class="col-md-6">
+        <h5>Experiment Stats</h5>
+        <div class="row">
+          <div class="col-6">
+            <div class="stat-card p-3 mb-3">
+              <h3>98%</h3>
+              <p>Accuracy</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card p-3 mb-3">
+              <h3>6000</h3>
+              <p>Dataset Size</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card p-3 mb-3">
+              <h3>200</h3>
+              <p>Epochs</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card p-3 mb-3">
+              <h3>1</h3>
+              <p>Training Loss</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

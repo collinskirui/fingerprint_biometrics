@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.env/
+
+# ML artifacts
+*.keras
+*.h5
+*.pt
+*.onnx
+*.dll
+*.pyd
+
+# OS
+.DS_Store
+Thumbs.db
+

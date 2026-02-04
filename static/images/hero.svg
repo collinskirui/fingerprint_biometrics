@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0" stop-color="#e6f0ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="none"/>
+  <!-- fingerprint circle -->
+  <g transform="translate(420,160)">
+    <circle cx="0" cy="0" r="140" fill="url(#g1)" stroke="#0b69ff" stroke-width="3"/>
+    <!-- simple fingerprint lines -->
+    <path d="M-60,-20 q60 -80 120 0" fill="none" stroke="#0b69ff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-80,10 q80 -120 160 0" fill="none" stroke="#0b69ff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-40,30 q40 -60 80 0" fill="none" stroke="#0b69ff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-20,-60 q20 -40 40 0" fill="none" stroke="#0b69ff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- desk and person -->
+  <g transform="translate(90,260)">
+    <rect x="0" y="110" width="420" height="18" rx="6" fill="#dfeeff"/>
+    <rect x="30" y="0" width="180" height="120" rx="12" fill="#fff" stroke="#e6eefc"/>
+    <!-- laptop -->
+    <rect x="60" y="10" width="120" height="80" rx="6" fill="#0b69ff"/>
+    <rect x="80" y="30" width="80" height="40" rx="4" fill="#eaf4ff"/>
+    <!-- head -->
+    <circle cx="300" cy="40" r="28" fill="#ffd9b3"/>
+    <!-- body -->
+    <rect x="270" y="70" width="60" height="70" rx="16" fill="#3b82f6"/>
+    <!-- arm -->
+    <rect x="320" y="90" width="80" height="18" rx="8" fill="#ffd9b3" transform="rotate(8 320 90)"/>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-5 text-center">
+    <div class="result-badge mb-3">{{ predicted }}</div>
+    <h4>Predicted Blood Group</h4>
+    <p class="lead">Confidence: {{ confidence }}</p>
+    <a href="/" class="btn btn-outline-primary">Try Another Image</a>
+  </div>
+  <div class="col-md-7">
+    <canvas id="probChart"></canvas>
+    <div class="mt-4">
+      <h5>Blood Group Facts</h5>
+      <ul>
+        {% for f in facts %}
+          <li>{{ f }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Load Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = {{ labels|safe }};
+const data = {{ probs|safe }};
+const ctx = document.getElementById('probChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: { labels: labels, datasets: [{ label: 'Probability (%)', data: data }] },
+  options: { scales: { y: { beginAtZero: true, max: 100 } } }
+});
+</script>
+{% endblock %}

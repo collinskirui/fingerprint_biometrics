@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero-hero">
+  <div class="hero-inner container d-flex align-items-center">
+    <div class="hero-copy">
+      <h1 class="display-4">Bloodgroup Detector</h1>
+      <p class="lead">Non-invasive blood group detection using fingerprint analysis and deep learning.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg me-2" href="#upload">Get Started</a>
+        
+      </div>
+    </div>
+
+  
+    <div class="hero-art">
+       <!-- <img src="/static/images/hero.svg" alt="Fingerprint hero illustration" class="img-fluid">-->
+      <img src="/static/images/fingerprint_blood.png" alt="Fingerprint hero illustration" class="img-fluid">
+    </div> 
+   
+    
+
+  </div>
+</header>
+
+<section id="upload" class="container my-5">
+  <div class="card shadow-sm p-4">
+    <h4 class="mb-3">Upload Fingerprint</h4>
+
+    <form method="post" action="/predict/" enctype="multipart/form-data" class="d-flex gap-2 align-items-center">
+      {% csrf_token %}
+      <input class="form-control form-control-lg" type="file" name="file" accept="image/*" required>
+      <button class="btn btn-success btn-lg" type="submit">Predict</button>
+    </form>
+
+    <!-- Result Display -->
+    {% if prediction %}
+    <div class="alert alert-info mt-4">
+      <h4 class="mb-0">Predicted Blood Group: <strong>{{ prediction }}</strong></h4>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
